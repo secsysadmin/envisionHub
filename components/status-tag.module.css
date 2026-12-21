@@ -1,0 +1,29 @@
+.tag {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 7px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.tag svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+.tag[data-tone="neutral"] {
+  color: var(--ink-muted);
+}
+
+.tag[data-tone="waiting"] svg {
+  color: var(--warning);
+}
+
+.tag[data-tone="done"] {
+  color: var(--success);
+}
+
+.tag[data-tone="problem"] {
+  color: var(--error);
+}

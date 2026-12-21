@@ -1,0 +1,15 @@
+.banner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 24px;
+  padding: 10px var(--page-padding);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  background: #fbf3e4;
+  border-bottom: 1px solid var(--warning);
+}
+
+.banner a {
+  font-weight: 600;
+}

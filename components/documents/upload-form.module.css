@@ -1,0 +1,28 @@
+.upload {
+  margin-top: 32px;
+  border-block: 1px solid var(--line);
+}
+
+.upload summary {
+  padding: 14px 0;
+  font-weight: 600;
+  color: var(--maroon);
+  cursor: pointer;
+}
+
+.form {
+  display: grid;
+  gap: 16px;
+  padding: 4px 0 20px;
+}
+
+.file {
+  display: grid;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.file input {
+  max-width: 100%;
+  font-weight: 400;
+}

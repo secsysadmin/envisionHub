@@ -1,0 +1,21 @@
+.detail {
+  display: block;
+  color: var(--ink-muted);
+}
+
+.itinerary,
+.logistics {
+  margin-top: 24px;
+}
+
+.itinerary li {
+  display: grid;
+  grid-template-columns: 7rem 1fr;
+  gap: 20px;
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+}
+
+.itinerary li:last-child {
+  border-bottom: 1px solid var(--line);
+}

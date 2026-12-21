@@ -1,0 +1,43 @@
+.progress {
+  font-size: 1.125rem;
+}
+
+.list {
+  border-bottom: 1px solid var(--line);
+}
+
+.list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 12rem 15rem;
+  gap: 12px 28px;
+  align-items: center;
+  padding: 24px 0;
+  border-top: 1px solid var(--line);
+}
+
+.list h2 {
+  margin-bottom: 4px;
+  font-size: 1.5rem;
+}
+
+.rowActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px 16px;
+}
+
+.reviewNote {
+  margin-top: 8px;
+  color: var(--error);
+}
+
+@media (max-width: 800px) {
+  .list li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rowActions {
+    justify-content: flex-start;
+  }
+}

@@ -1,0 +1,19 @@
+.summary {
+  padding: 16px 20px;
+  background: #fbf1f1;
+  border: 2px solid var(--error);
+}
+
+.summary > p {
+  font-weight: 600;
+}
+
+.summary ul {
+  margin-top: 8px;
+}
+
+.summary a {
+  display: inline-block;
+  padding: 3px 0;
+  color: var(--error);
+}

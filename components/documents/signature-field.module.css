@@ -1,0 +1,75 @@
+.signature {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+
+.signature legend {
+  padding: 0;
+  font-weight: 600;
+}
+
+.methods {
+  display: flex;
+  gap: 24px;
+}
+
+.methods label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.methods input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--maroon);
+}
+
+.typed {
+  width: 100%;
+  min-height: 56px;
+  padding: 10px 12px;
+  font-size: 1.25rem;
+  font-style: italic;
+  background: var(--paper);
+  border: 1px solid var(--line-strong);
+  border-radius: 0;
+}
+
+.signature[data-invalid="true"] .typed,
+.signature[data-invalid="true"] .pad {
+  border: 2px solid var(--error);
+}
+
+.padArea {
+  display: grid;
+  justify-items: start;
+}
+
+.pad {
+  width: 100%;
+  aspect-ratio: 600 / 180;
+  background: linear-gradient(var(--line-strong), var(--line-strong)) 50% 80% / 90% 1px no-repeat var(--paper);
+  border: 1px solid var(--line-strong);
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.pad svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.pad polyline {
+  fill: none;
+  stroke: #0d144d;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

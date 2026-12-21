@@ -1,0 +1,31 @@
+export type ItineraryItem = { time: string; title: string; description?: string };
+export type LogisticsItem = { title: string; description: string };
+export type FaqItem = { question: string; answer: string };
+
+export type EventRecord = {
+  id: string;
+  slug: string;
+  name: string;
+  isSynthetic: boolean;
+  summary: string | null;
+  startsAt: Date | null;
+  endsAt: Date | null;
+  locationName: string | null;
+  locationAddress: string | null;
+  eligibility: string | null;
+  minAge: number | null;
+  maxAge: number | null;
+  contactEmail: string | null;
+  itinerary: ItineraryItem[];
+  logistics: LogisticsItem[];
+  faqs: FaqItem[];
+  registrationEnabled: boolean;
+  registrationOpensAt: Date | null;
+  registrationClosesAt: Date | null;
+  capacity: number | null;
+  seatHoldHours: number | null;
+  feeCents: number | null;
+  currency: string;
+  paymentMode: "marketplace_redirect" | "embedded_checkout";
+  marketplaceUrl: string | null;
+};

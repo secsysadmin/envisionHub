@@ -7,15 +7,24 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "typecheck": "next typegen && tsc --noEmit"
+    "typecheck": "next typegen && tsc --noEmit",
+    "db:migrate": "tsx --conditions=react-server --env-file-if-exists=.env.local scripts/migrate.ts",
+    "db:seed-demo": "tsx --conditions=react-server --env-file-if-exists=.env.local scripts/seed-demo.ts",
+    "demo:setup": "npm run db:migrate && npm run db:seed-demo",
+    "demo:reset": "npm run db:migrate && npm run db:seed-demo -- --reset",
+    "test": "tsx --conditions=react-server --env-file-if-exists=.env.test.local --test tests/*.test.ts"
   },
   "dependencies": {
     "@aws-sdk/client-ses": "^3.1194.0",
+    "@pdf-lib/fontkit": "^1.1.1",
     "lucide-react": "^1.94.0",
     "next": "16.5.3",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^6.5.438",
     "postgres": "^3.4.11",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "server-only": "^0.0.1"
   },
   "devDependencies": {
     "@types/node": "^22.20.8",
@@ -23,6 +32,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9.39.5",
     "eslint-config-next": "16.5.3",
+    "tsx": "^4.23.16",
     "typescript": "^5"
   }
 }

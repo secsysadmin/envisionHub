@@ -1,0 +1,32 @@
+.form {
+  display: grid;
+  gap: 40px;
+}
+
+.group {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 28px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+
+.group legend {
+  width: 100%;
+  margin-bottom: 20px;
+  padding: 0 0 10px;
+  font-size: 1.25rem;
+  font-weight: 600;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 640px) {
+  .group {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

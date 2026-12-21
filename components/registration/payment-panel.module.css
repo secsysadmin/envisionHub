@@ -1,0 +1,18 @@
+.step {
+  display: grid;
+  gap: 16px;
+}
+
+.step h2 {
+  font-size: 1.625rem;
+}
+
+.step p {
+  max-width: 64ch;
+}
+
+.form {
+  display: grid;
+  gap: 20px;
+  max-width: 560px;
+}

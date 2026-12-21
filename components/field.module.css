@@ -1,0 +1,64 @@
+.field {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  min-width: 0;
+}
+
+.field > label {
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.optional {
+  font-weight: 400;
+  color: var(--ink-muted);
+}
+
+.hint {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+
+.field > input,
+.field > select,
+.field > textarea {
+  width: 100%;
+  min-height: var(--control-height);
+  padding: 10px 12px;
+  background: var(--paper);
+  border: 1px solid var(--line-strong);
+  border-radius: 0;
+}
+
+.field > textarea {
+  resize: vertical;
+}
+
+.field[data-invalid="true"] > input,
+.field[data-invalid="true"] > select,
+.field[data-invalid="true"] > textarea {
+  border: 2px solid var(--error);
+}
+
+.error {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--error);
+}
+
+.checkbox {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: 12px;
+  align-items: start;
+  padding: 8px 0;
+}
+
+.checkbox input {
+  width: 24px;
+  height: 24px;
+  accent-color: var(--maroon);
+}

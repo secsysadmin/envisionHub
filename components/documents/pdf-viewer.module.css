@@ -1,0 +1,103 @@
+.viewer {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.toolbar {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.toolbar > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.toolbar button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: var(--maroon);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.toolbar button:hover {
+  background: var(--surface);
+}
+
+.toolbar button:disabled {
+  color: #9a9a9a;
+  cursor: not-allowed;
+}
+
+.scroll {
+  flex: 1;
+  min-height: 0;
+  padding: 20px;
+  overflow: auto;
+  background: #e3e4e6;
+}
+
+.scroll:focus-visible {
+  outline-offset: -3px;
+}
+
+.page {
+  --zoom: 1;
+  position: relative;
+  width: calc(min(100%, 760px) * var(--zoom));
+  margin-inline: auto;
+  container-type: inline-size;
+  background: var(--paper);
+}
+
+.page[data-zoom="1"] { --zoom: 1.25; }
+.page[data-zoom="2"] { --zoom: 1.5; }
+.page[data-zoom="3"] { --zoom: 2; }
+.page[data-zoom="4"] { --zoom: 2.5; }
+
+.page canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 200px;
+}
+
+.pageText {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  white-space: pre-wrap;
+}
+
+.message {
+  display: grid;
+  flex: 1;
+  align-content: center;
+  justify-items: start;
+  gap: 16px;
+  max-width: 520px;
+  margin: auto;
+  padding: 24px;
+}
+
+@media (max-width: 860px) {
+  .scroll {
+    padding: 8px;
+  }
+}

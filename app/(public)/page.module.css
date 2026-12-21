@@ -1,0 +1,123 @@
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(320px, 1fr);
+  align-items: end;
+  gap: 48px clamp(32px, 7vw, 112px);
+  padding: clamp(48px, 8vw, 104px) var(--page-padding) clamp(48px, 7vw, 88px);
+}
+
+.hero h1 {
+  font-size: clamp(3.1rem, 2rem + 4.4vw, 5rem);
+  line-height: 1;
+}
+
+.summary {
+  max-width: 46ch;
+  margin: 24px 0 32px;
+  font-size: 1.1875rem;
+}
+
+.closed {
+  max-width: 52ch;
+  margin-bottom: 24px;
+  font-weight: 600;
+}
+
+.facts {
+  padding: 12px 28px 28px;
+  color: var(--paper);
+  background: var(--institution);
+}
+
+.facts > div {
+  display: grid;
+  gap: 2px;
+  padding: 18px 0 12px;
+  border-bottom: 1px solid rgb(255 255 255 / 45%);
+}
+
+.facts dt {
+  font-size: 0.875rem;
+  color: var(--on-maroon-muted);
+}
+
+.facts dd {
+  font: 500 1.5rem / 1.25 var(--font-display);
+}
+
+.facts span {
+  display: block;
+  margin-top: 4px;
+  font: 400 1rem / 1.5 var(--font-body);
+  color: var(--on-maroon-muted);
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  gap: 32px clamp(32px, 7vw, 112px);
+  padding: clamp(48px, 7vw, 88px) var(--page-padding);
+  background: var(--surface);
+  border-block: 1px solid var(--line);
+}
+
+.steps ol {
+  counter-reset: step;
+}
+
+.steps li {
+  display: grid;
+  grid-template-columns: 2.5rem 13rem 1fr;
+  gap: 4px 12px;
+  align-items: baseline;
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+  counter-increment: step;
+}
+
+.steps li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.steps li::before {
+  content: counter(step);
+  font: 500 1.5rem / 1 var(--font-display);
+  color: var(--institution);
+}
+
+.ready {
+  padding: clamp(48px, 7vw, 88px) var(--page-padding);
+}
+
+.ready ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px 48px;
+  margin: 28px 0 32px;
+}
+
+.ready li {
+  max-width: 38ch;
+  padding-top: 16px;
+  border-top: 3px solid var(--institution);
+}
+
+@media (max-width: 900px) {
+  .hero,
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .steps li {
+    grid-template-columns: 2.5rem 1fr;
+  }
+
+  .steps li p {
+    grid-column: 2;
+  }
+
+  .ready ul {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}

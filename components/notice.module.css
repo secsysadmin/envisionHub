@@ -1,0 +1,43 @@
+.notice {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: 12px;
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.notice > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.notice > svg {
+  margin-top: 3px;
+}
+
+.title {
+  font-weight: 600;
+}
+
+.notice[data-tone="success"] {
+  border-color: var(--success);
+}
+
+.notice[data-tone="success"] > svg {
+  color: var(--success);
+}
+
+.notice[data-tone="warning"] {
+  background: #fbf3e4;
+  border-color: var(--warning);
+}
+
+.notice[data-tone="error"] {
+  background: #fbf1f1;
+  border-color: var(--error);
+}
+
+.notice[data-tone="error"] > svg {
+  color: var(--error);
+}

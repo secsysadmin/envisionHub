@@ -1,0 +1,74 @@
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  padding: 36px var(--page-padding) 72px;
+}
+
+.heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: minmax(16rem, 2fr) minmax(12rem, 1fr) minmax(12rem, 1fr) auto;
+  gap: 16px;
+  align-items: end;
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.scroll {
+  overflow-x: auto;
+}
+
+.scroll table {
+  width: 100%;
+  min-width: 1080px;
+  border-collapse: collapse;
+}
+
+.scroll th,
+.scroll td {
+  padding: 14px 20px 14px 0;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+
+.scroll thead th {
+  font-weight: 600;
+  border-bottom: 2px solid var(--ink);
+}
+
+.scroll tbody th {
+  font-weight: 400;
+}
+
+.scroll tbody th a {
+  font-weight: 600;
+}
+
+.scroll tbody th span {
+  display: block;
+  font-size: 0.875rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.scroll li {
+  display: grid;
+  grid-template-columns: 11rem 1fr;
+  gap: 12px;
+}
+
+@media (max-width: 960px) {
+  .filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

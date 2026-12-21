@@ -1,0 +1,24 @@
+.dialog {
+  width: min(520px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 28px;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 12px 40px rgb(0 0 0 / 25%);
+}
+
+.dialog::backdrop {
+  background: rgb(20 10 12 / 60%);
+}
+
+.dialog h2 {
+  font-size: 1.625rem;
+}
+
+.body {
+  display: grid;
+  gap: 16px;
+  margin: 12px 0 24px;
+}

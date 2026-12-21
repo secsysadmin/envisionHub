@@ -200,3 +200,6 @@ yarn-error.log*
 next-env.d.ts
 
 !.env.example
+
+# Private templates, completed documents and local demo storage
+/.private/

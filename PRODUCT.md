@@ -13,7 +13,7 @@ EnVision is an SEC event for youth participants to explore STEM and engineering.
 - Tentative readiness deadline: January 23, 2027; target a functional baseline in late December or early January.
 - Follow the visual language and engineering conventions of existing SEC applications.
 
-The historical Google Form provided by the EnVision leads is the field source of truth. Its link should be shared with authorized developers privately, not published in this public repository. The question list was not accessible during initial planning. Obtain authorized access or a field export and current PDFs before implementing real fields. Do not use prior-year dates, fees, policies or forms as current. Confirm whether multiple participants per guardian, capacity/waitlist, sessions, school/group registration, or media opt-out are required.
+The historical Google Form provided by the EnVision leads is the field source of truth. Its link should be shared with authorized developers privately, not published in this public repository. Obtain the current PDFs before production. Do not use prior-year dates, fees, policies or forms as current. Confirm whether multiple participants per guardian, capacity/waitlist, sessions, school/group registration, or media opt-out are required.
 
 ## MVP and proposed supporting capabilities
 
@@ -84,6 +84,19 @@ Use a dedicated EnVision dev and production configuration; Vercel/Neon are propo
 - January 6–19: staff workflow, payment feasibility/approval, security and usability checks.
 - January 20–23: stakeholder review, fix defects and deploy only after approvals. If embedding is blocked, use approved Marketplace handoff without claiming full integration.
 
+## Confirmed registration rules
+
+Confirmed by the project developer on December 21, 2026:
+
+- The participant and a parent or legal guardian both sign every form.
+- One guardian may register several participants, but not the same participant twice for one event.
+- If different guardians register the same participant, staff see a warning; neither registration is blocked.
+- Changing a detail that appears on a signed form requires signing that form again.
+- Guardians and participants may sign by typing or drawing. University acceptance is still required before production.
+- The 2026 forms are temporary and will be replaced by the 2027 edition.
+- Registration questions follow the previous EnVision form, supplied by the project developer. Age is derived from date of birth, and the receipt code is collected at the payment step.
+- Flywire details will follow later. Until then, guardians can complete everything else and enter a receipt code for staff to verify.
+
 ## Open decisions to record
 
-Exact event dates, fees, question list, required signatures and form template versions; multi-child/group rules; registration close/capacity/reservation policy; approved media and accessibility information; SOFC product and reconciliation method; storage/retention/hosting approval; staff roles and email configuration. Treat these as blockers for production, not reasons to delay a synthetic prototype.
+Exact event dates and fees; the 2027 forms and medication policy wording; school/group registration; registration close/capacity/reservation policy; approved media and accessibility information; SOFC product and reconciliation method; storage/retention/hosting approval; staff roles and email configuration. Treat these as blockers for production, not reasons to delay a synthetic prototype.
