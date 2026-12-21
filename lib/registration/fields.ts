@@ -1,4 +1,5 @@
 import type { FieldErrors } from "@/lib/errors";
+import { formatIsoDate } from "@/lib/format";
 import { isRecord, readString } from "@/lib/records";
 
 export const DETAIL_SECTIONS = [
@@ -71,7 +72,7 @@ export const DETAIL_LABELS: Record<DetailField, string> = {
   participantExpectedGraduation: "Expected graduation year",
   participantAddress: "Participant’s permanent address",
   dietaryRestrictions: "Dietary restrictions",
-  dietaryDescription: "Description of the dietary restrictions",
+  dietaryDescription: "Describe the dietary restrictions",
   foodAllergies: "Food allergies",
   otherAllergies: "Drug, contact, and insect allergies",
   healthConditions: "Health conditions or special needs",
@@ -98,6 +99,7 @@ export const DETAIL_LABELS: Record<DetailField, string> = {
 
 export const STAFF_DETAIL_LABELS: Record<DetailField, string> = {
   ...DETAIL_LABELS,
+  dietaryDescription: "Description of the dietary restrictions",
   needsMedication: "Medication during the conference",
   referralSource: "Heard about EnVision from",
   referralSourceOther: "Other source",
@@ -139,7 +141,7 @@ export function isChoiceField(field: DetailField): field is ChoiceField {
 }
 
 export function isNoneAnswer(value: string): boolean {
-  return /^(n\/?a|none|no)\.?$/i.test(value.trim());
+  return /^(n\/?a|none|no|not applicable)\.?$/i.test(value.trim());
 }
 
 const CONDITIONS: Partial<
@@ -312,6 +314,9 @@ function describeMissing(field: DetailField): string {
   if (field === "medicationAcknowledgement") {
     return "Confirm that the medication form will be completed at check-in.";
   }
+  if (field === "dietaryDescription") {
+    return "Describe the dietary restrictions, or enter N/A above if there are none.";
+  }
   if (isChoiceField(field)) return "Choose an answer.";
   if (NONE_ALLOWED_FIELDS.has(field)) return "Enter an answer, or N/A if there are none.";
   const label = DETAIL_LABELS[field];
@@ -350,10 +355,10 @@ function describeAgeProblem(
   }
   const age = calculateAge(dateOfBirth, asOf);
   if (minAge !== null && age < minAge) {
-    return `Participants must be at least ${minAge} on the event date.`;
+    return `Participants must be at least ${minAge} on ${formatIsoDate(asOf)}. This participant will be ${age}.`;
   }
   if (maxAge !== null && age > maxAge) {
-    return `Participants must be ${maxAge} or younger on the event date.`;
+    return `Participants must be ${maxAge} or younger on ${formatIsoDate(asOf)}. This participant will be ${age}.`;
   }
   return null;
 }

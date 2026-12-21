@@ -68,6 +68,16 @@ describe("registration details", () => {
     }
   });
 
+  it("explains an age problem with the event date and calculated age", () => {
+    const rule = { ...AGE_RULE, minAge: 5, maxAge: 14 };
+    const details = { ...SAMPLE_DETAILS, participantDateOfBirth: "2015-01-21" };
+    assert.equal(
+      validateDetails(details, rule).participantDateOfBirth,
+      "Participants must be 14 or younger on 06/01/2030. This participant will be 15.",
+    );
+    assert.deepEqual(validateDetails(details, { ...rule, asOf: "2027-06-05" }), {});
+  });
+
   it("calculates age on the birthday boundary", () => {
     assert.equal(calculateAge("2020-06-02", "2030-06-01"), 9);
     assert.equal(calculateAge("2020-06-01", "2030-06-01"), 10);

@@ -12,8 +12,8 @@ const DEMO_EVENT = {
   is_synthetic: true,
   summary:
     "A sample event for trying the registration hub. Dates, place, fee, and sessions on this site are fictional.",
-  starts_at: "2030-06-01T14:00:00Z",
-  ends_at: "2030-06-01T21:00:00Z",
+  starts_at: "2027-06-05T14:00:00Z",
+  ends_at: "2027-06-05T21:00:00Z",
   location_name: "Sample Engineering Hall",
   location_address: "100 Example Street, Sampletown, TX",
   eligibility: "Sample rule: kindergarten through 8th grade, ages 5 to 14 on the event date.",
