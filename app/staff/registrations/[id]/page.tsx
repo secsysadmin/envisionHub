@@ -6,9 +6,10 @@ import { DetailsSummary } from "@/components/registration/details-summary";
 import { DocumentReview } from "@/components/staff/document-review";
 import { PaymentReview } from "@/components/staff/payment-review";
 import { StaffCancel } from "@/components/staff/staff-cancel";
+import { DocumentStatusTag } from "@/components/document-status-tag";
 import { StatusTag } from "@/components/status-tag";
 import { requireStaffPage } from "@/lib/auth/staff";
-import { DOCUMENT_KINDS, DOCUMENT_LABELS, DOCUMENT_STATUS_LABELS, isDocumentKind } from "@/lib/documents/kinds";
+import { DOCUMENT_KINDS, DOCUMENT_LABELS, isDocumentKind } from "@/lib/documents/kinds";
 import { AppError } from "@/lib/errors";
 import { formatDateTime, formatMoney, toEventDate } from "@/lib/format";
 import { EVIDENCE_SOURCES } from "@/lib/payments/service";
@@ -116,7 +117,7 @@ export default async function StaffRegistrationPage({ params }: PageProps<"/staf
                 return (
                   <li key={kind}>
                     <h3>{DOCUMENT_LABELS[kind]}</h3>
-                    <StatusTag status={document.status} label={DOCUMENT_STATUS_LABELS[document.status]} />
+                    <DocumentStatusTag status={document.status} needsResigning={document.resignFields !== null} />
                     {document.signedAt ? (
                       <p className="muted">
                         {document.method === "upload" ? "Uploaded" : "Signed on this site"} {formatDateTime(document.signedAt)}

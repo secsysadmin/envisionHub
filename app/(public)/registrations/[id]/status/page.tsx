@@ -3,11 +3,11 @@ import Link from "next/link";
 import { ButtonLink } from "@/components/button";
 import { Notice } from "@/components/notice";
 import { loadStep, type StepContext, StepFrame } from "@/components/registration/step-page";
+import { DocumentStatusTag } from "@/components/document-status-tag";
 import { StatusTag } from "@/components/status-tag";
 import {
   DOCUMENT_KINDS,
   DOCUMENT_LABELS,
-  DOCUMENT_STATUS_LABELS,
   isDocumentAccepted,
   isDocumentComplete,
 } from "@/lib/documents/kinds";
@@ -50,7 +50,7 @@ export default async function StatusPage({ params }: PageProps<"/registrations/[
           <div key={kind}>
             <dt>{DOCUMENT_LABELS[kind]}</dt>
             <dd className="actions">
-              <StatusTag status={documents[kind].status} label={DOCUMENT_STATUS_LABELS[documents[kind].status]} />
+              <DocumentStatusTag status={documents[kind].status} needsResigning={documents[kind].resignFields !== null} />
               {isDocumentComplete(documents[kind].status) ? (
                 <a href={`/api/registrations/${registration.id}/documents/${kind}/file`} download>
                   Download<span className="visually-hidden"> {DOCUMENT_LABELS[kind]}</span>

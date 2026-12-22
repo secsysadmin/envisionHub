@@ -3,7 +3,7 @@ import type { DocumentStatus } from "@/lib/documents/kinds";
 import type { PaymentStatus, RegistrationStatus } from "@/lib/registration/status";
 import styles from "./status-tag.module.css";
 
-type Tone = "neutral" | "waiting" | "done" | "problem";
+export type Tone = "neutral" | "waiting" | "done" | "problem";
 
 const TONES: Record<DocumentStatus | PaymentStatus | RegistrationStatus, Tone> = {
   incomplete: "neutral",
@@ -31,10 +31,10 @@ const ICONS = { neutral: Circle, waiting: Clock, done: CircleCheck, problem: Cir
 type StatusTagProps = {
   status: keyof typeof TONES;
   label: string;
+  tone?: Tone;
 };
 
-export function StatusTag({ status, label }: StatusTagProps) {
-  const tone = TONES[status];
+export function StatusTag({ status, label, tone = TONES[status] }: StatusTagProps) {
   const Icon = ICONS[tone];
   return (
     <span className={styles.tag} data-tone={tone}>

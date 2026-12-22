@@ -7,6 +7,7 @@ import {
   buildPrefilledValues,
   type DocumentDefinition,
   getDocumentDefinition,
+  getSourceFields,
   getSuggestedAnswers,
 } from "@/lib/documents/definitions";
 import {
@@ -26,7 +27,7 @@ import {
 import { assertSafePdf } from "@/lib/documents/upload";
 import { AppError, conflict, invalidFields, notFound } from "@/lib/errors";
 import { toEventDate } from "@/lib/format";
-import type { RegistrationDetails } from "@/lib/registration/fields";
+import { DETAIL_FIELDS, type RegistrationDetails } from "@/lib/registration/fields";
 import { loadRegistration, refreshStatus } from "@/lib/registration/repository";
 import { isPaymentSettledOrReported } from "@/lib/registration/status";
 import { readPrivatePdf, savePrivatePdf } from "@/lib/storage";
@@ -101,19 +102,51 @@ function createFingerprint(
   return sha256(JSON.stringify([template.id, used, getSuggestedAnswers(details, definition)]));
 }
 
+type DetailsChange = {
+  view: Pick<RegistrationView, "id" | "eventId" | "details">;
+  details: RegistrationDetails;
+};
+
 export async function supersedeOutdatedDocuments(
   tx: Transaction,
-  view: Pick<RegistrationView, "id" | "eventId" | "details">,
+  { view, details }: DetailsChange,
 ): Promise<void> {
   const templates = await getTemplates(tx, view.eventId);
+  const changedFields = DETAIL_FIELDS.filter((field) => view.details[field] !== details[field]);
   for (const kind of DOCUMENT_KINDS) {
     const template = templates[kind];
-    const fingerprint = template ? createFingerprint(template, view.details) : "";
+    const fingerprint = template ? createFingerprint(template, details) : "";
     await tx`
       update completed_forms set status = 'superseded', draft_values = '{}', updated_at = now()
       where registration_id = ${view.id} and kind = ${kind} and status <> 'superseded'
         and source_fingerprint is distinct from ${fingerprint}`;
+    const sources = template ? getSourceFields(getDefinitionForTemplate(template)) : new Set();
+    const formChanges = changedFields.filter((field) => sources.has(field));
+    if (formChanges.length > 0) await recordResignReason(tx, { registrationId: view.id, kind, formChanges });
   }
+}
+
+type ResignReason = { registrationId: string; kind: DocumentKind; formChanges: string[] };
+
+async function recordResignReason(
+  tx: Transaction,
+  { registrationId, kind, formChanges }: ResignReason,
+): Promise<void> {
+  await tx`
+    update completed_forms set resign_fields = array(
+      select distinct unnest(coalesce(resign_fields, '{}') || ${formChanges}::text[])
+    )
+    where id = (
+      select id from completed_forms
+      where registration_id = ${registrationId} and kind = ${kind}
+        and status = 'superseded' and signed_at is not null
+      order by updated_at desc limit 1
+    )
+      and not exists (
+        select 1 from completed_forms
+        where registration_id = ${registrationId} and kind = ${kind}
+          and status not in ('superseded', 'in_progress')
+      )`;
 }
 
 function assertDocumentEditable(view: RegistrationView, kind: DocumentKind): void {

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { DocumentStation, type StationDocument } from "@/components/documents/document-station";
+import { Notice } from "@/components/notice";
 import { loadStep, StepFrame } from "@/components/registration/step-page";
 import { getDatabase } from "@/lib/db";
 import { buildPrefilledValues, getSuggestedAnswers } from "@/lib/documents/definitions";
@@ -27,11 +28,12 @@ export default async function DocumentsPage({ params }: PageProps<"/registration
     const template = templates[kind];
     const definition = template && getDefinitionForTemplate(template);
     const suggested = definition ? getSuggestedAnswers(registration.details, definition) : {};
-    const { status, reviewNote } = registration.documents[kind];
+    const { status, reviewNote, resignFields } = registration.documents[kind];
     return {
       kind,
       status,
       reviewNote,
+      resignFields,
       isLocked: isPaymentLocked && isDocumentComplete(status),
       template: template && definition && {
         versionLabel: template.versionLabel,
@@ -44,6 +46,7 @@ export default async function DocumentsPage({ params }: PageProps<"/registration
       draftAnswers: drafts[kind] ?? suggested,
     };
   });
+  const resignCount = documents.filter(({ resignFields }) => resignFields !== null).length;
   const completeCount = documents.filter(({ status }) => isDocumentComplete(status)).length;
 
   return (
@@ -53,6 +56,11 @@ export default async function DocumentsPage({ params }: PageProps<"/registration
       title="Required Forms"
       intro="Complete these in any order. The participant and a parent or legal guardian each sign every form."
     >
+      {resignCount > 0 ? (
+        <Notice tone="warning" title={`${resignCount === 1 ? "One form needs" : `${resignCount} forms need`} to be signed again`}>
+          <p>You changed details that appear on {resignCount === 1 ? "a signed form" : "signed forms"}. The participant and a parent or legal guardian need to sign {resignCount === 1 ? "it" : "them"} again before you can continue.</p>
+        </Notice>
+      ) : null}
       <DocumentStation
         registrationId={registration.id}
         reference={registration.reference}

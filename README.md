@@ -46,7 +46,7 @@ These follow sections 2 to 7 of the previous EnVision Google Form, plus details 
 
 - The participant and a parent or legal guardian both sign every form, by typing or drawing.
 - Answers from step 1 fill in matching parts of the forms. Allergy answers start the Behavioral Agreement, and the guardian checks them before signing.
-- Changing an answer that a form uses requires signing that form again.
+- Changing an answer that a form uses requires signing that form again. The forms page marks each affected form "Needs signing again" and names the changed answers, such as the participant's cell phone or food allergies. Changes to answers that appear on no form, like shirt size, don't affect signed forms.
 - Uploaded copies need staff approval before a registration can be confirmed.
 
 ### Payment

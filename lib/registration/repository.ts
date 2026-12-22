@@ -10,6 +10,8 @@ import { notFound } from "@/lib/errors";
 import {
   ANSWER_FIELDS,
   type AnswerField,
+  DETAIL_FIELDS,
+  type DetailField,
   type RegistrationDetails,
 } from "@/lib/registration/fields";
 import {
@@ -33,7 +35,8 @@ type LoadOptions = {
 type RegistrationRow = Omit<RegistrationView, "details" | "documents" | "payment"> &
   Record<Exclude<keyof RegistrationDetails, AnswerField>, string>;
 
-type DocumentRow = DocumentSummary & { kind: DocumentKind };
+type DocumentRow = Omit<DocumentSummary, "resignFields"> & { kind: DocumentKind };
+type ResignRow = { kind: DocumentKind; resignFields: string[] | null };
 
 const EMPTY_PAYMENT: PaymentSummary = {
   id: null,
@@ -122,14 +125,22 @@ async function loadDocuments(
   const rows = await sql<DocumentRow[]>`
     select id, kind, status, method, review_note, signed_at from completed_forms
     where registration_id = ${registrationId} and status <> 'superseded'`;
+  const resignRows = await sql<ResignRow[]>`
+    select distinct on (kind) kind, resign_fields from completed_forms
+    where registration_id = ${registrationId} and status = 'superseded'
+      and signed_at is not null
+    order by kind, updated_at desc`;
   const entries = DOCUMENT_KINDS.map((kind) => {
     const row = rows.find((candidate) => candidate.kind === kind);
+    const resign = resignRows.find((candidate) => candidate.kind === kind);
+    const isUnsigned = !row || row.status === "in_progress";
     const summary: DocumentSummary = {
       id: row?.id ?? null,
       status: row?.status ?? "incomplete",
       method: row?.method ?? "in_app",
       reviewNote: row?.reviewNote ?? null,
       signedAt: row?.signedAt ?? null,
+      resignFields: isUnsigned && resign ? readDetailFields(resign.resignFields) : null,
     };
     return [kind, summary] as const;
   });
@@ -147,6 +158,10 @@ async function loadPayment(
     order by (status in ('pending', 'reported', 'verified', 'not_required')) desc, created_at desc
     limit 1`;
   return payment ?? EMPTY_PAYMENT;
+}
+
+function readDetailFields(values: string[] | null): DetailField[] {
+  return DETAIL_FIELDS.filter((field) => values?.includes(field));
 }
 
 export function getDocumentStatuses(

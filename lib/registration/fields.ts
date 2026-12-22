@@ -156,6 +156,18 @@ const CONDITIONS: Partial<
   referralSourceOther: ({ referralSource }) => referralSource === OTHER,
 };
 
+const changeList = new Intl.ListFormat("en-US", { type: "conjunction" });
+
+export function describeChangedFields(fields: readonly DetailField[]): string {
+  return changeList.format(
+    fields.map((field) => {
+      const label = DETAIL_LABELS[field];
+      const lowercased = label.charAt(0).toLowerCase() + label.slice(1);
+      return label.startsWith("Your") ? lowercased : `the ${lowercased}`;
+    }),
+  );
+}
+
 export function isApplicable(field: DetailField, details: RegistrationDetails): boolean {
   return CONDITIONS[field]?.(details) ?? true;
 }

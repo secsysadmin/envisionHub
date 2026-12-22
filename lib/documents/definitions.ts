@@ -1,5 +1,9 @@
 import type { DocumentKind } from "@/lib/documents/kinds";
-import { isNoneAnswer, type RegistrationDetails } from "@/lib/registration/fields";
+import {
+  type DetailField,
+  isNoneAnswer,
+  type RegistrationDetails,
+} from "@/lib/registration/fields";
 
 export type FieldRect = { x: number; y: number; width: number; height: number };
 
@@ -126,6 +130,38 @@ export function getDocumentDefinition(
   const edition = editions[definitionKey];
   if (!edition) throw new Error("Unknown document definition");
   return edition.documents[kind];
+}
+
+const PREFILLED_SOURCES: Record<PrefilledValue, readonly DetailField[]> = {
+  participantName: ["participantFirstName", "participantLastName"],
+  participantDateOfBirth: ["participantDateOfBirth"],
+  participantPhone: ["participantPhone"],
+  participantEmail: ["participantEmail"],
+  participantExpectedGraduation: ["participantExpectedGraduation"],
+  participantAddress: ["participantAddress"],
+  guardianName: ["guardianFirstName", "guardianLastName"],
+  guardianRelationship: ["guardianRelationship"],
+  guardianAddress: ["guardianAddress"],
+  signedDate: [],
+  signedDay: [],
+  signedMonth: [],
+  signedYear: [],
+};
+
+const SUGGESTION_SOURCES: Record<string, DetailField> = {
+  hasFoodAllergies: "foodAllergies",
+  foodAllergies: "foodAllergies",
+  hasMedicationAllergies: "otherAllergies",
+};
+
+export function getSourceFields({ fields }: DocumentDefinition): Set<DetailField> {
+  return new Set(
+    fields.flatMap((field) => {
+      if (field.input === "prefilled") return PREFILLED_SOURCES[field.value];
+      const source = SUGGESTION_SOURCES[field.key];
+      return source ? [source] : [];
+    }),
+  );
 }
 
 export function getSuggestedAnswers(

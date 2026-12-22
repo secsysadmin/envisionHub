@@ -9,6 +9,7 @@ import {
   createDuplicateKey,
   normalizeEmail,
   parseIsoDate,
+  describeChangedFields,
   readDetails,
   validateDetails,
 } from "@/lib/registration/fields";
@@ -51,6 +52,13 @@ describe("registration details", () => {
     for (const field of ["dietaryDescription", "medicationType", "medicationAcknowledgement", "schoolTypeOther"] as const) {
       assert.equal(cleared[field], "");
     }
+  });
+
+  it("names changed answers in plain language", () => {
+    assert.equal(
+      describeChangedFields(["participantPhone", "guardianLastName", "foodAllergies"]),
+      "the participant’s cell phone, your last name, and the food allergies",
+    );
   });
 
   it("rejects choices that aren’t offered and invalid pickup phones", () => {

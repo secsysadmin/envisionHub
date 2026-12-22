@@ -1,5 +1,5 @@
 import type { DocumentKind, DocumentStatus } from "@/lib/documents/kinds";
-import type { RegistrationDetails } from "@/lib/registration/fields";
+import type { DetailField, RegistrationDetails } from "@/lib/registration/fields";
 import type { PaymentStatus, RegistrationStatus } from "@/lib/registration/status";
 
 export type DocumentSummary = {
@@ -8,6 +8,7 @@ export type DocumentSummary = {
   method: "in_app" | "upload";
   reviewNote: string | null;
   signedAt: Date | null;
+  resignFields: DetailField[] | null;
 };
 
 export type PaymentSummary = {

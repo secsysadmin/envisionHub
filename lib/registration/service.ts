@@ -156,7 +156,7 @@ export async function saveDetails({
       if (Object.keys(errors).length > 0) throw invalidFields(errors);
 
       await storeDetails(tx, { view, details, isDraft });
-      if (!isDraft) await supersedeOutdatedDocuments(tx, { ...view, details });
+      if (!isDraft) await supersedeOutdatedDocuments(tx, { view, details });
       await refreshStatus(tx, registrationId, asGuardianActor(guardian));
       await recordAudit(tx, {
         actor: asGuardianActor(guardian),

@@ -4,8 +4,8 @@ import { ButtonLink } from "@/components/button";
 import { DetailsSummary } from "@/components/registration/details-summary";
 import { ReviewSubmit } from "@/components/registration/review-submit";
 import { loadStep, StepFrame } from "@/components/registration/step-page";
-import { StatusTag } from "@/components/status-tag";
-import { DOCUMENT_KINDS, DOCUMENT_LABELS, DOCUMENT_STATUS_LABELS } from "@/lib/documents/kinds";
+import { DocumentStatusTag } from "@/components/document-status-tag";
+import { DOCUMENT_KINDS, DOCUMENT_LABELS } from "@/lib/documents/kinds";
 import { getEventAvailability } from "@/lib/event";
 import { formatMoney } from "@/lib/format";
 import { DETAIL_SECTIONS } from "@/lib/registration/fields";
@@ -42,9 +42,9 @@ export default async function ReviewPage({ params }: PageProps<"/registrations/[
             <div key={kind}>
               <dt>{DOCUMENT_LABELS[kind]}</dt>
               <dd>
-                <StatusTag
+                <DocumentStatusTag
                   status={registration.documents[kind].status}
-                  label={DOCUMENT_STATUS_LABELS[registration.documents[kind].status]}
+                  needsResigning={registration.documents[kind].resignFields !== null}
                 />
               </dd>
             </div>

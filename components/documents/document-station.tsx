@@ -6,18 +6,18 @@ import { Button, ButtonLink } from "@/components/button";
 import { DocumentViewerDialog } from "@/components/documents/document-viewer-dialog";
 import { DocumentWorkspace } from "@/components/documents/document-workspace";
 import { Notice } from "@/components/notice";
-import { StatusTag } from "@/components/status-tag";
+import { DocumentStatusTag } from "@/components/document-status-tag";
 import type { DocumentField, PrefilledValue, Signer } from "@/lib/documents/definitions";
 import {
   DOCUMENT_KINDS,
   DOCUMENT_LABELS,
   DOCUMENT_PURPOSES,
-  DOCUMENT_STATUS_LABELS,
   type DocumentKind,
   type DocumentStatus,
   isDocumentComplete,
 } from "@/lib/documents/kinds";
 import type { DocumentAnswers } from "@/lib/documents/submission";
+import { type DetailField, describeChangedFields } from "@/lib/registration/fields";
 import styles from "./document-station.module.css";
 
 export type StationTemplate = {
@@ -33,6 +33,7 @@ export type StationDocument = {
   kind: DocumentKind;
   status: DocumentStatus;
   reviewNote: string | null;
+  resignFields: DetailField[] | null;
   isLocked: boolean;
   template: StationTemplate | null;
   draftAnswers: DocumentAnswers;
@@ -75,7 +76,7 @@ export function DocumentStation({
         <strong>{completeCount} of {DOCUMENT_KINDS.length} completed.</strong> {announcement}
       </p>
       <ul className={styles.list}>
-        {documents.map(({ kind, status, reviewNote, isLocked, template }) => {
+        {documents.map(({ kind, status, reviewNote, resignFields, isLocked, template }) => {
           const hasCompletedCopy = isDocumentComplete(status) || status === "rejected";
           return (
             <li key={kind}>
@@ -85,8 +86,11 @@ export function DocumentStation({
                 {status === "rejected" && reviewNote ? (
                   <p className={styles.reviewNote}><strong>Staff note:</strong> {reviewNote}</p>
                 ) : null}
+                {resignFields ? (
+                  <p className={styles.reviewNote}>{describeResigning(resignFields)}</p>
+                ) : null}
               </div>
-              <StatusTag status={status} label={DOCUMENT_STATUS_LABELS[status]} />
+              <DocumentStatusTag status={status} needsResigning={resignFields !== null} />
               <div className={styles.rowActions}>
                 {hasCompletedCopy ? (
                   <Button variant="secondary" onClick={() => setOpenDialog({ kind, mode: "view" })}>
@@ -98,7 +102,7 @@ export function DocumentStation({
                     variant={hasCompletedCopy && status !== "rejected" ? "quiet" : "primary"}
                     onClick={() => setOpenDialog({ kind, mode: "complete" })}
                   >
-                    {getActionLabel(status)}
+                    {resignFields ? "Sign again" : getActionLabel(status)}
                     <span className="visually-hidden"> {DOCUMENT_LABELS[kind]}</span>
                   </Button>
                 ) : null}
@@ -136,6 +140,12 @@ export function DocumentStation({
       ) : null}
     </>
   );
+}
+
+function describeResigning(fields: DetailField[]): string {
+  return fields.length > 0
+    ? `You changed ${describeChangedFields(fields)} after this form was signed, so it needs to be signed again.`
+    : "Your details changed after this form was signed, so it needs to be signed again.";
 }
 
 function getActionLabel(status: DocumentStatus): string {

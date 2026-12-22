@@ -20,6 +20,8 @@ export const DOCUMENT_PURPOSES: Record<DocumentKind, string> = {
     "Conference conduct expectations, special requirements, and allergies.",
 };
 
+export const RESIGN_LABEL = "Needs signing again";
+
 export type DocumentStatus =
   | "incomplete"
   | "in_progress"

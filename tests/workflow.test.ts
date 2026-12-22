@@ -221,8 +221,36 @@ describe("registration workflow", { skip: !isTestDatabase && "Set TEST_DATABASE_
     const view = await getGuardianRegistration(guardian, registrationId);
     assert.equal(view.status, "forms_pending");
     assert.equal(view.documents.talent_release.status, "incomplete");
+    assert.deepEqual(view.documents.talent_release.resignFields, ["participantPhone"]);
     assert.equal(view.documents.liability_waiver.status, "submitted");
+    assert.equal(view.documents.liability_waiver.resignFields, null);
     assert.equal(view.isReviewSubmitted, false);
+  });
+
+  it("explains every change that requires re-signing until the form is signed again", async () => {
+    const { guardian, registrationId } = await prepareForReview("a@example.org");
+    const firstChange = { ...SAMPLE_DETAILS, participantPhone: "979-555-0199" };
+    await saveDetails({ guardian, registrationId, input: firstChange, isDraft: false });
+    const secondChange = { ...firstChange, participantEmail: "avery.new@example.org", shirtSize: "Adult S" };
+    await saveDetails({ guardian, registrationId, input: secondChange, isDraft: false });
+    const read = async () => (await getGuardianRegistration(guardian, registrationId)).documents;
+    assert.deepEqual((await read()).talent_release.resignFields, ["participantEmail", "participantPhone"]);
+    assert.equal((await read()).behavior_agreement.resignFields, null);
+
+    await submitDocument({ guardian, registrationId, kind: "talent_release" }, submissionInput);
+    assert.equal((await read()).talent_release.resignFields, null);
+  });
+
+  it("doesn’t ask for a signature again when only an unsigned draft is outdated", async () => {
+    const guardian = await createGuardian("a@example.org");
+    const registrationId = await createRegistration(guardian);
+    await saveDetails({ guardian, registrationId, input: SAMPLE_DETAILS, isDraft: false });
+    await saveDocumentDraft(
+      { guardian, registrationId, kind: "behavior_agreement" }, { answers: SAMPLE_SUBMISSION.answers },
+    );
+    await saveDetails({ guardian, registrationId, input: { ...SAMPLE_DETAILS, foodAllergies: "N/A" }, isDraft: false });
+    const { documents } = await getGuardianRegistration(guardian, registrationId);
+    assert.equal(documents.behavior_agreement.resignFields, null);
   });
 
   it("stores registration answers and clears ones that stop applying", async () => {
@@ -242,6 +270,7 @@ describe("registration workflow", { skip: !isTestDatabase && "Set TEST_DATABASE_
     await saveDetails({ guardian, registrationId, input, isDraft: false });
     const { documents } = await getGuardianRegistration(guardian, registrationId);
     assert.equal(documents.behavior_agreement.status, "incomplete");
+    assert.deepEqual(documents.behavior_agreement.resignFields, ["foodAllergies"]);
     assert.equal(documents.liability_waiver.status, "submitted");
   });
 
